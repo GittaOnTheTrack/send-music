@@ -1,0 +1,27 @@
+.launch-controls{position:fixed;right:14px;bottom:54px;z-index:2147483645;display:flex;align-items:center;gap:10px;background:#c0c0c0;padding:5px;border:2px outset white;font:12px Tahoma,Arial,sans-serif;color:#111}.launch-controls button{font:12px Tahoma,Arial,sans-serif}.launch-controls[hidden],.launch-crash[hidden]{display:none!important}.launch-mode #desktop{pointer-events:none}.launch-mode .im-toast,.launch-mode #reese-helper{display:none!important}.launch-crash{position:fixed;inset:0 0 43px;z-index:2147483645;display:grid;place-items:center;padding:14px;background:#0002}.launch-error.window{position:relative;left:auto!important;top:auto!important;width:min(550px,100%)!important;height:auto!important;min-height:0;max-height:calc(100dvh - 75px);overflow:auto;box-shadow:2px 2px #0006}.launch-error .titlebar{cursor:default}.launch-error-body{padding:20px 20px 10px}.launch-error-message{display:flex;gap:20px;align-items:flex-start}.launch-error-symbol{width:42px;height:42px;background:#bb0000;color:white;border:2px outset #f66;border-radius:50%;font:bold 38px/34px Arial;text-align:center;flex:none;text-shadow:1px 1px #300}.launch-error-message h1{font:bold 23px/1.15 Tahoma,Arial,sans-serif;margin:0 0 14px;color:#111}.launch-error-message p{font:14px/1.5 Tahoma,Arial,sans-serif;margin:0 0 12px;color:#111}.launch-error-message .launch-artist{font-size:12px;color:#444}.launch-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:12px 0 16px}.launch-actions button,.launch-actions .retro-button{min-width:100px;padding:7px 10px;font:13px Tahoma,Arial,sans-serif}.launch-more{font:13px/1.5 Tahoma,Arial,sans-serif;border-top:1px solid #888;padding-top:8px}.launch-more summary{cursor:pointer}.launch-more nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.launch-more a{color:#000080}.launch-reese{display:flex;justify-content:center;gap:12px}.launch-reese img{max-width:25%;height:auto;object-fit:contain}.launch-error-code{font:11px/1.4 'Courier New',monospace;color:#555;margin-top:14px}.launch-failed #desktop{filter:grayscale(.25)}.launch-failing #desktop{animation:launch-crash .42s steps(1,end) both}.launch-failing:after{content:'';position:fixed;inset:0;z-index:2147483644;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 47px,#fff3 48px 50px);animation:launch-static .42s steps(1,end) both}@keyframes launch-crash{0%{transform:translate(0)}20%{transform:translate(5px,0);filter:contrast(1.25)}40%{transform:translate(-7px,2px)}60%{transform:translate(3px,-2px);filter:grayscale(1)}80%{transform:translate(0);filter:brightness(.65)}100%{transform:translate(0)}}@keyframes launch-static{0%,100%{opacity:0}20%,60%{opacity:.55}40%,80%{opacity:.18}}@media(max-width:680px){.launch-crash{bottom:46px}.launch-error-body{padding:16px 12px 10px}.launch-error-message{gap:12px}.launch-error-message h1{font-size:21px}.launch-actions{gap:6px}.launch-actions button,.launch-actions .retro-button{font-size:12px;min-width:80px}.launch-controls{right:8px;bottom:55px}.launch-error.window .titlebar{height:30px}}@media(prefers-reduced-motion:reduce){.launch-failing #desktop,.launch-failing:after{animation:none}.launch-reese img{content-visibility:auto}}
+
+/* The frozen desktop keeps corrupting behind the stable error dialog. */
+.launch-failed #desktop{animation:launch-corrupt 4.8s steps(1,end) infinite;will-change:transform,filter}
+.launch-failed .launch-crash::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.16;background:linear-gradient(90deg,transparent 0 17%,#00ffff55 17% 25%,transparent 25% 68%,#ff00ff44 68% 76%,transparent 76%),repeating-linear-gradient(0deg,transparent 0 58px,#98ff0033 58px 60px,transparent 60px 89px);background-size:100% 23%,100% 100%;mix-blend-mode:screen;animation:launch-digital-bands 3.7s steps(1,end) infinite}
+.launch-error.window{z-index:1}
+@keyframes launch-corrupt{
+  0%,100%{transform:translate(0);filter:grayscale(.25)}
+  9%{transform:translate(3px,0) skewX(.25deg);filter:grayscale(.1) hue-rotate(12deg)}
+  12%{transform:translate(-4px,1px);filter:grayscale(.25)}
+  16%,38%{transform:translate(0);filter:grayscale(.25)}
+  41%{transform:translate(6px,-1px);filter:hue-rotate(-20deg) saturate(1.25)}
+  44%{transform:translate(-2px,0);filter:grayscale(.25)}
+  48%,72%{transform:translate(0);filter:grayscale(.25)}
+  75%{transform:translate(-5px,2px) skewX(-.3deg);filter:hue-rotate(22deg)}
+  78%{transform:translate(2px,0);filter:grayscale(.25)}
+  82%{transform:translate(0);filter:grayscale(.25)}
+}
+@keyframes launch-digital-bands{
+  0%{background-position:0 0,0 0;clip-path:inset(0)}
+  18%{background-position:34px 40px,0 -22px;clip-path:polygon(0 8%,100% 8%,100% 17%,0 17%,0 58%,100% 58%,100% 66%,0 66%)}
+  36%{background-position:-45px 90px,0 34px;clip-path:inset(0)}
+  54%{background-position:14px -70px,0 12px;clip-path:polygon(0 30%,100% 30%,100% 38%,0 38%,0 79%,100% 79%,100% 84%,0 84%)}
+  72%{background-position:-20px 55px,0 -40px;clip-path:inset(0)}
+  90%{background-position:50px 120px,0 20px;clip-path:inset(0)}
+}
+@media(prefers-reduced-motion:reduce){.launch-failed #desktop,.launch-failed .launch-crash::before{animation:none;will-change:auto}.launch-failed .launch-crash::before{display:none}}

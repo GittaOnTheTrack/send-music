@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; media-src 'none'; frame-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b19">
+  <meta name="description" content="An interactive desktop for music, releases, games, and files.">
+  <title>Jitta On The Track • Desktop</title>
+  <link rel="icon" type="image/png" href="assets/pixel/start.png?v=29">
+  <link rel="stylesheet" href="vendor/98.css?v=17">
+  <link rel="stylesheet" href="style.css?v=17">
+  <link rel="stylesheet" href="classic.css?v=17">
+  <link rel="stylesheet" href="apps.css?v=17">
+  <link rel="stylesheet" href="headspace.css?v=18">
+  <link rel="stylesheet" href="headspace-overlay.css?v=26">
+  <link rel="stylesheet" href="refinements.css?v=46">
+  <link rel="stylesheet" href="messenger.css?v=23">
+  <link rel="stylesheet" href="wifi.css?v=17">
+  <link rel="stylesheet" href="browser.css?v=17">
+  <link rel="stylesheet" href="reese-helper.css?v=17">
+  <link rel="preload" href="assets/fonts/VT323-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="boot.css?v=32">
+  <link rel="stylesheet" href="ytc.css?v=24">
+  <link rel="stylesheet" href="grain.css?v=30">
+  <script defer src="launch.js?v=1"></script>
+  <link rel="stylesheet" href="launch.css?v=2">
+  <script defer src="catalog.js?v=44"></script>
+  <script defer src="apps.js?v=17"></script>
+  <link rel="stylesheet" href="radio.css?v=42">
+  <script defer src="preview-lock.js"></script>
+  <script defer src="app.js?v=48"></script>
+  
+<script defer src="nero-launch.js"></script>
+</head>
+<body><noscript><a href="https://www.nero.fan/u/jittaonthetrack">Send music to JITT on Nero</a></noscript>
+  <div id="boot" role="status" aria-live="polite">
+    <pre id="boot-lines">JITTA Modular BIOS v4.95
+Copyright (C) 2026 Jitta On The Track
+
+BIOS Release 4.95 - JITTA_OS
+Checking system memory ........ OK
+Loading display adapter ...
+Loading audio adapter ...
+Loading mouse and keyboard ...
+Preparing desktop environment ...
+Tap anywhere to skip
+</pre>
+    <button id="skip-boot" type="button" aria-label="Continue to Jitta 95 startup screen"></button>
+    <div class="boot-splash" hidden>
+      <div class="splash-logo" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="splash-title"><small>JITTA ON THE TRACK PRESENTS</small><strong>JITTA<span>95</span></strong><em>THE DESKTOP EXPERIENCE</em></div>
+      <button id="skip-splash" type="button">Continue →</button>
+    </div>
+  </div>
+
+  <main id="desktop" aria-label="Artist desktop" hidden>
+    <div class="wallpaper-grain" aria-hidden="true"></div>
+    <div class="desktop-header"><span class="status-light"></span><span id="system-label">JITTA_OS</span><span class="desktop-header-right">MUSIC • GAMES • EVERYTHING ELSE</span></div>
+    <div id="desktop-icons" class="desktop-icons" role="group" aria-label="Desktop shortcuts"></div>
+    <div id="selection-box" class="selection-box" aria-hidden="true" hidden></div>
+    <div id="window-layer" class="window-layer"></div>
+    <footer class="taskbar">
+      <button class="start-button" id="start-button" aria-haspopup="menu" aria-expanded="false"><span class="start-mark" aria-hidden="true"></span> START</button>
+      <div id="task-buttons" class="task-buttons"></div>
+      <div class="tray" aria-label="Desktop tray">
+        <button type="button" id="im-tray" class="tray-icon im-tray" title="Open JITT IM" aria-label="Open JITT IM"><img src="assets/pixel/messenger.png?v=29" alt=""><span id="im-unread" class="im-unread" hidden></span></button>
+        <span class="tray-icon" title="Utopia smiley" aria-label="Utopia smiley"><img src="assets/pixel/tray-utopia.png?v=29" alt=""></span>
+        <span class="tray-icon" title="Bluetooth" aria-label="Bluetooth"><img src="assets/pixel/tray-bluetooth.png?v=29" alt=""></span>
+        <button type="button" id="wifi-tray" class="tray-icon wifi-tray" title="Available Wi-Fi networks" aria-label="Available Wi-Fi networks" aria-haspopup="dialog" aria-expanded="false"><img src="assets/pixel/tray-network.png?v=29" alt=""></button>
+        <span class="tray-icon" title="Sound" aria-label="Sound"><img src="assets/pixel/tray-sound.png?v=29" alt=""></span>
+        <span id="clock"></span>
+      </div>
+    </footer>
+    <div id="start-menu" class="start-menu" role="menu" hidden></div>
+    <div id="desktop-menu" class="desktop-menu" role="menu" hidden></div>
+    <aside id="wifi-panel" class="wifi-panel" role="dialog" aria-label="Available Wi-Fi networks" hidden>
+      <div class="wifi-title"><img src="assets/pixel/tray-network.png?v=29" alt=""><strong>AVAILABLE NETWORKS</strong><button type="button" id="wifi-close" aria-label="Close Wi-Fi list">×</button></div>
+      <div class="wifi-summary">JITTA95 NETWORK SETUP <span>13 FOUND</span></div>
+      <div id="wifi-list" class="wifi-list"></div>
+      <div id="wifi-status" class="wifi-status" role="status">Choose a network. Desktop simulation only.</div>
+    </aside>
+    <div id="im-toast" class="im-toast" role="status" aria-live="polite" hidden><button type="button" id="im-toast-open" class="im-toast-open"><img src="assets/pixel/messenger.png?v=29" alt=""><span><strong>JITT IM</strong><small id="im-toast-text">New message from JITTA95</small></span></button><button type="button" id="im-toast-close" class="im-toast-close" aria-label="Dismiss notification">×</button></div>
+    <div id="reese-helper" class="reese-helper">
+      <div id="reese-nudge" class="reese-nudge" role="status" hidden><span>Hey! Need a hand or a quick fact?</span><button type="button" id="reese-nudge-close" aria-label="Dismiss Reese's message">×</button></div>
+      <section id="reese-panel" class="reese-panel" role="dialog" aria-label="Ask Reese" hidden>
+        <div class="reese-title"><strong>REESE • DESKTOP HELPER</strong><button type="button" id="reese-panel-close" aria-label="Close Reese chat">×</button></div>
+        <div class="reese-intro">Quick facts &amp; desktop help • scripted demo</div>
+        <div class="reese-move-controls"><button id="reese-reset-position" type="button">RESET POSITION</button><span>RIGHT-CLICK REESE TO LOCK OR UNLOCK</span></div>
+        <div id="reese-log" class="reese-log" role="log" aria-label="Conversation with Reese" aria-live="polite"></div>
+        <div class="reese-suggestions"><button type="button" data-reese-question="Tell me a fact">A FACT</button><button type="button" data-reese-question="Where is the music?">MUSIC</button><button type="button" data-reese-question="What is BPM?">BPM</button></div>
+        <form id="reese-form" class="reese-form"><label for="reese-input">Ask Reese</label><div><input id="reese-input" type="text" maxlength="240" placeholder="Ask a simple question…" autocomplete="off"><button type="submit">ASK</button></div></form>
+      </section>
+      <button id="reese-launch" class="reese-launch" type="button" aria-label="Talk to Reese, the red-dog desktop helper" aria-expanded="false"><span id="reese-sprite" class="reese-sprite" aria-hidden="true"></span><span class="reese-question" aria-hidden="true">?</span><span id="reese-unread" class="reese-unread" aria-hidden="true" hidden><img src="assets/pixel/messenger.png?v=29" alt=""><i>!</i></span></button>
+    </div>
+    <aside id="icon-manager" class="icon-manager" aria-label="Icon manager" hidden>
+      <div class="icon-manager-title"><strong>ICON MANAGER</strong><button type="button" id="icon-manager-close" aria-label="Close icon manager">×</button></div>
+      <div class="icon-manager-body">
+        <p class="icon-manager-note">Drop in an image. Drag it inside the square to position it; drag desktop icons to arrange them.</p>
+        <label>Desktop icon<select id="icon-manager-select"></select></label>
+        <label class="icon-upload" id="icon-upload-zone"><span>DROP IMAGE HERE<br>or click to upload</span><input id="icon-upload-input" type="file" accept="image/png,image/gif,image/webp,.png,.gif,.webp"></label>
+        <div class="icon-stage" id="icon-stage" aria-label="Drag icon to position it inside the preview field"><span class="icon-stage-guide" aria-hidden="true"></span><img id="icon-manager-image" alt="Selected desktop icon"></div>
+        <div class="icon-stage-caption"><span id="icon-manager-filename">Default icon</span><button id="icon-center" type="button">CENTER</button></div>
+        <label class="icon-ratio-lock"><input id="icon-ratio-lock" type="checkbox" checked><span class="ratio-switch" aria-hidden="true"></span><span>LOCK WIDTH / HEIGHT RATIO</span></label>
+        <div class="icon-manager-controls">
+          <div class="icon-control"><label for="icon-width-range">Width</label><input id="icon-width-range" type="range" min="16" max="128" step="1"><input id="icon-width" type="number" min="16" max="128" step="1" aria-label="Width pixels"><span>px</span></div>
+          <div class="icon-control"><label for="icon-height-range">Height</label><input id="icon-height-range" type="range" min="16" max="128" step="1"><input id="icon-height" type="number" min="16" max="128" step="1" aria-label="Height pixels"><span>px</span></div>
+          <div class="icon-control"><label for="icon-skew-x-range">Skew X</label><input id="icon-skew-x-range" type="range" min="-45" max="45" step="1"><input id="icon-skew-x" type="number" min="-45" max="45" step="1" aria-label="Skew X degrees"><span>°</span></div>
+          <div class="icon-control"><label for="icon-skew-y-range">Skew Y</label><input id="icon-skew-y-range" type="range" min="-45" max="45" step="1"><input id="icon-skew-y" type="number" min="-45" max="45" step="1" aria-label="Skew Y degrees"><span>°</span></div>
+        </div>
+        <div class="icon-manager-actions"><button id="icon-reset" type="button">RESET</button><button id="icon-save" type="button">SAVE LIVE</button></div>
+        <p id="icon-manager-status" class="icon-manager-status" role="status" aria-live="polite">Choose an icon to edit.</p>
+      </div>
+    </aside>
+  </main>
+  <div class="grain" aria-hidden="true"></div>
+</body>
+</html>

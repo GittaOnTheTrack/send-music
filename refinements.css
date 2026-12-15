@@ -1,0 +1,220 @@
+/* Desktop details: compact window controls, tray, noise, and pointer interactions. */
+.window[hidden] { display: none !important; }
+.pictures-folder{height:100%;display:flex;flex-direction:column;gap:12px}
+.pictures-address{display:flex;align-items:center;gap:7px;padding:4px;background:#c0c0c0;border:1px outset #eee;font:11px Tahoma,Arial,sans-serif}
+.pictures-address>img{width:24px;height:24px;object-fit:contain;image-rendering:auto}
+.pictures-address>div{flex:1;min-width:0;padding:4px 5px;background:white;border:2px inset #eee;overflow-wrap:anywhere}
+.pictures-grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));align-content:start;gap:12px;padding:6px}
+.pictures-empty{grid-column:1/-1;color:#666;font:12px Tahoma,Arial,sans-serif;margin:8px!important}
+.picture-file{display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;color:#111;font:11px Tahoma,Arial,sans-serif;overflow-wrap:anywhere}
+.picture-file>img{width:100%;height:90px;object-fit:contain}
+.window-actions button {
+  box-sizing: border-box;
+  flex: 0 0 21px;
+  width: 21px;
+  height: 21px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 17px;
+}
+.window-actions { flex: none; }
+.titlebar-icon img,
+.task-button img,
+.menu-icon,
+.file-symbol img { width: 16px; height: 16px; image-rendering: pixelated; }
+.titlebar-icon { display: inline-grid; place-items: center; }
+.task-button img { margin-right: 4px; vertical-align: -3px; }
+.start-menu button { display: flex; align-items: center; gap: 7px; }
+.menu-icon { flex: none; }
+.file-symbol { width: 32px; height: 32px; flex: none; }
+.file-symbol img { width: 25px; height: 25px; image-rendering: pixelated; }
+.start-mark {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  margin-right: 4px;
+  vertical-align: -4px;
+  background: url('assets/pixel/start.png?v=29') center/16px 16px no-repeat;
+  border: 0;
+  box-shadow: none;
+  transform: none;
+}
+
+.paint-palette { grid-template-columns: repeat(8,18px); grid-auto-rows: 18px; gap: 2px; }
+.paint-swatch { box-sizing: border-box; width: 18px; height: 18px; min-width: 0; min-height: 0; padding: 0; aspect-ratio: 1; }
+.paint-tools button img { display: block; width: 16px; height: 16px; margin: auto; image-rendering: pixelated; }
+.mine-face { display: grid; place-items: center; min-width: 0; min-height: 0; }
+.mine-face img { width: 20px; height: 20px; image-rendering: pixelated; }
+.mine-cell.flagged, .mine-cell.mine-hit { background-position: center; background-repeat: no-repeat; background-size: 17px 17px; image-rendering: pixelated; }
+.mine-cell.flagged { background-image: url('assets/pixel/mine-flag.png?v=29'); }
+.mine-cell.mine-hit { background-image: url('assets/pixel/mine-bomb.png?v=29'); }
+
+.desktop-icons {
+  position: absolute;
+  inset: 31px 0 43px;
+  display: block;
+  width: auto;
+  max-width: none;
+  padding: 0;
+  pointer-events: none;
+}
+.desktop-icon {
+  position: absolute;
+  margin: 0;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+}
+.desktop-icon.selected,
+.desktop-icon.dragging {
+  background: transparent;
+  border: 1px dotted #fff;
+}
+.desktop-icon:hover,
+.desktop-icon:focus-visible { background: transparent; border-color: transparent; }
+.desktop-icon.selected:hover,
+.desktop-icon.dragging:hover { border-color: #fff; }
+.desktop-icon .icon-art { overflow: visible; }
+.desktop-icon .icon-art img { max-width: none; max-height: none; transform-origin: center; image-rendering: pixelated; }
+.icon-resize-handle { display:none; position:absolute; left:calc(50% + 20px); top:54px; width:10px; height:10px; background:#fff; border:1px solid #000; box-shadow:1px 1px #fff; cursor:nwse-resize; touch-action:none; z-index:5; }
+.icons-editing .desktop-icon.selected .icon-resize-handle { display:block; }
+.desktop-icon.dragging { z-index: 3; cursor: grabbing; }
+.selection-box {
+  position: absolute;
+  z-index: 3;
+  border: 1px dotted #fff;
+  background: #00008033;
+  pointer-events: none;
+}
+.selection-box[hidden] { display: none; }
+
+.tray {
+  min-width: 0;
+  gap: 6px;
+  padding: 0 7px;
+  white-space: nowrap;
+}
+.tray-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 15px;
+  height: 16px;
+  flex: none;
+  color: #101010;
+}
+.tray-icon img { width: 15px; height: 15px; image-rendering: pixelated; }
+#clock { margin-left: 2px; }
+
+.desktop-menu {
+  position: absolute;
+  z-index: 205;
+  min-width: 181px;
+  padding: 3px;
+  background: #c0c0c0;
+  color: #000;
+  box-shadow: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px gray, inset 2px 2px #dfdfdf, 3px 4px 0 #003d3d88;
+}
+.desktop-menu[hidden] { display: none; }
+.desktop-menu button {
+  display: block;
+  width: 100%;
+  min-height: 25px;
+  padding: 4px 12px;
+  text-align: left;
+  background: transparent;
+  color: #111;
+  box-shadow: none;
+  font: 12px Tahoma, Arial, sans-serif;
+}
+.desktop-menu button:hover,
+.desktop-menu button:focus-visible { background: #000080; color: #fff; }
+.desktop-menu hr { margin: 3px 2px; border: 0; border-top: 1px solid #777; border-bottom: 1px solid #fff; }
+.icon-manager { position: absolute; z-index: 230; right: 12px; top: 38px; width: min(304px, calc(100vw - 24px)); max-height: calc(100% - 92px); overflow: auto; background: #c0c0c0; color: #111; padding: 3px; box-shadow: inset -1px -1px #111, inset 1px 1px #fff, inset -2px -2px #777, inset 2px 2px #ddd, 3px 4px #0007; font: 12px Tahoma, Arial, sans-serif; }
+.icon-manager[hidden] { display: none; }
+.icon-manager-title { display:flex; align-items:center; justify-content:space-between; height:25px; padding:2px 3px 2px 7px; background:#000080; color:white; }
+.icon-manager-title button { width:19px; min-width:19px; height:19px; min-height:19px; padding:0; font-size:18px; line-height:14px; }
+.icon-manager-body { padding:10px; }
+.icon-manager-note { margin:0 0 10px; line-height:1.35; }
+.icon-manager-body label { display:block; font-weight:bold; }
+.icon-manager-body select,.icon-manager-body input[type=number] { box-sizing:border-box; border-radius:0; }
+.icon-manager-body select { display:block; width:100%; margin-top:4px; }
+.icon-upload { display:grid!important; place-items:center; min-height:82px; margin-top:12px; border:2px dashed #555; background:#ddd; text-align:center; line-height:1.4; cursor:pointer; }
+.icon-upload.dragging { background:#fff8b0; }
+.icon-upload input { position:absolute; opacity:0; width:1px; height:1px; pointer-events:none; }
+.icon-stage { position:relative; width:180px; height:180px; box-sizing:border-box; margin:12px auto 0; overflow:hidden; border:2px inset #777; background-color:#eee; background-image:linear-gradient(#ddd 1px,transparent 1px),linear-gradient(90deg,#ddd 1px,transparent 1px); background-size:12px 12px; cursor:grab; touch-action:none; }
+.icon-stage.dragging { cursor:grabbing; }
+.icon-stage-guide { position:absolute; left:50%; top:50%; width:56px; height:56px; box-sizing:border-box; transform:translate(-50%,-50%); border:1px dotted #777; pointer-events:none; }
+.icon-stage img { position:absolute; left:50%; top:50%; width:56px; height:56px; max-width:none; max-height:none; object-fit:fill; image-rendering:pixelated; pointer-events:none; transform-origin:center; }
+.icon-stage-caption { display:flex; align-items:center; justify-content:space-between; gap:8px; min-height:28px; }
+.icon-stage-caption span { overflow-wrap:anywhere; font-size:11px; }
+.icon-stage-caption button { min-height:20px; font-size:11px; }
+.icon-ratio-lock { display:flex!important; align-items:center; gap:6px; margin:3px 0 9px; font-size:11px; cursor:pointer; }
+.icon-ratio-lock input { position:absolute; opacity:0; width:1px; height:1px; margin:0; }
+.ratio-switch { display:inline-block; position:relative; flex:none; width:15px; height:15px; box-sizing:border-box; background:white; box-shadow:inset -1px -1px #fff,inset 1px 1px #555,inset -2px -2px #aaa,inset 2px 2px #111; }
+.icon-ratio-lock input:checked + .ratio-switch::after { content:'✓'; position:absolute; left:3px; top:-2px; color:#000080; font:bold 15px Arial,sans-serif; }
+.icon-ratio-lock:focus-within .ratio-switch { outline:1px dotted #000; outline-offset:2px; }
+.icon-manager-controls { display:grid; gap:7px; }
+.icon-control { display:grid; grid-template-columns:50px 1fr 47px 12px; align-items:center; gap:5px; }
+.icon-control label { font-weight:bold; }
+.icon-control input[type=range] { width:100%; min-width:0; height:16px; margin:0; accent-color:#000080; }
+.icon-control input[type=number] { width:47px; min-width:0; height:22px; padding:1px 3px; font:12px Tahoma,Arial,sans-serif; }
+.icon-control span { font-size:11px; }
+.icon-manager-actions { display:flex; gap:8px; margin-top:15px; }
+.icon-manager-actions button { flex:1; min-height:27px; }
+.icon-manager-status { min-height:29px; margin:10px 0 0; line-height:1.35; }
+@media(max-width:680px){.icon-manager{top:29px;right:4px;max-height:calc(100% - 77px);}}
+
+.icon-art { width: 56px; height: 56px; }
+.icon-art img { width: 56px; height: 56px; }
+@media (max-width:680px) {
+  .desktop-icons { inset: 28px 0 43px; }
+  .icon-art { width: 51px; height: 50px; }
+  .icon-art img { width: 50px; height: 50px; }
+  .tray { gap: 3px; padding: 0 4px; }
+  .tray-icon, .tray-icon img { width: 13px; height: 13px; }
+  .paint-palette { grid-template-columns: repeat(8,16px); grid-auto-rows: 16px; }
+  .paint-swatch { width: 16px; height: 16px; }
+  #clock { margin-left: 0; }
+}
+
+/* Artist profiles organized like folders in a classic file browser. */
+.profile-group{margin:0 0 16px;border:2px inset #eee;background:#fff;padding:9px}
+.profile-group h2{display:flex;align-items:center;gap:7px;margin:0 0 9px;font:bold 13px Tahoma,Arial,sans-serif;color:#000080}
+.profile-group h2 img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated}
+.profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.profile-grid .retro-button{min-width:0;padding:8px;font:12px Tahoma,Arial,sans-serif;text-align:left;overflow-wrap:anywhere}
+.profile-booking{font-size:12px;overflow-wrap:anywhere}
+.release-file-icon{width:48px;height:48px;object-fit:contain;image-rendering:pixelated}
+.release-artist{font-size:12px!important;color:#555}
+.ytc-site-link{display:flex;flex-wrap:wrap;gap:6px}
+.ytc-site-link .retro-button{font-size:11px;padding:6px 8px}
+.headspace-player a.player-track{text-decoration:none;box-sizing:border-box}
+.headspace-player a.player-track:hover,.headspace-player a.player-track:focus-visible{outline:1px solid #d1ff77;outline-offset:-1px}
+@media(max-width:380px){.profile-grid{grid-template-columns:1fr}}
+/* Release previews play here; full-song destinations are a separate choice. */
+.headspace-player .hs-release-group{flex:none;color:#d9ff96;font:9px Tahoma}.hs-release-group summary{cursor:pointer;padding:5px 2px;font-weight:bold;line-height:1.3}.hs-release-group[open] summary{color:#fff}.hs-preview-missing{display:block;padding:4px;color:#b5d68b;font:8px/1.4 Tahoma}.headspace-player .hs-platform{flex:none;width:100%;min-width:0;height:24px;margin:5px 0 3px;padding:2px;font:9px Tahoma;background:#163708;color:#e7ffbf;border:1px solid #80a846;border-radius:0}.hs-store-badge{flex:none;display:block;width:90px;max-width:100%;margin:2px auto}.hs-store-badge img{display:block;width:100%;height:auto}.hs-preview-credit{flex:none;text-align:center;font:7px/1.4 Tahoma;color:#d0e5b7;margin-bottom:2px}.hs-store-badge[hidden],.hs-preview-credit[hidden]{display:none!important}.player-window .hs-wing-tracks .hs-load{height:22px!important;min-height:22px!important;font-size:8px}.headspace-player .player-queue .player-track{flex:none}
+/* Only the visible head catches clicks and drags; transparent image margins let playlist clicks through. */
+.player-window .hs-face-canvas{pointer-events:none}.player-window .hs-face-art{pointer-events:auto;clip-path:polygon(39% 0,61% 0,69% 20%,70% 50%,62% 90%,55% 100%,45% 100%,38% 90%,30% 50%,31% 20%)}
+/* Transparent raster speaker stacks from the original Headspace-inspired artwork. */
+.player-window .hs-wing{overflow:visible}
+.player-window .hs-speaker-stack{width:185px;height:370px;border:0;border-radius:0;background:url('assets/player/y2k-speakers-sheet.png') no-repeat left center / 200% 100%;box-shadow:none;pointer-events:none;z-index:2}
+.player-window .hs-speaker-stack i{display:none}
+.player-window .hs-wing-effects .hs-speaker-stack{left:-70px}
+.player-window .hs-wing-tracks .hs-speaker-stack{right:-70px;left:auto;background-position:right center}
+@media(max-width:680px){.player-window .hs-speaker-stack{width:135px;height:270px}.player-window .hs-wing-effects .hs-speaker-stack{left:-44px}.player-window .hs-wing-tracks .hs-speaker-stack{right:-44px}}
+.desktop-icon .icon-art.player img,.menu-icon[src*="music-player-head"],.task-button img[src*="music-player-head"],.titlebar-icon img[src*="music-player-head"]{image-rendering:auto}
+/* Panel choices stay reachable while both wings are tucked away. */
+.player-window .hs-panel-switches{opacity:1;visibility:visible;transform:none}
+/* Align the bare head with the face inside the radio helmet, without stretching its features. */
+.player-window .hs-face-canvas{height:calc(var(--player-head-top) + var(--player-head-size) * .967)}
+.player-window .hs-face-art{height:calc(var(--player-head-size) * .82);top:calc(var(--player-head-top) + var(--player-head-size) * .143);transform:translateX(-50%)}
+.desktop-icon .icon-art.drop img,.menu-icon[src*="nero-icon"],.task-button img[src*="nero-icon"],.titlebar-icon img[src*="nero-icon"]{image-rendering:auto}
+.nero-launcher{text-align:center;padding:12px}.nero-launcher>img{width:112px;height:112px;object-fit:contain;image-rendering:auto}.nero-launcher h1{margin:8px 0 12px;font:bold 28px Tahoma}.nero-launcher p{font:13px/1.5 Tahoma;margin:0 auto 18px;max-width:32ch}
+
+a.desktop-icon{text-decoration:none;box-sizing:border-box}
+
+/* Nero stays inside the desktop shell; the shared grain covers this app too. */
+.nero-window .window-body{padding:0;overflow:hidden;background:#fff8e9}
+.nero-room-container,.nero-room-frame{width:100%;height:100%;min-height:0;display:block;border:0}
+.nero-window .window-status{color:#19151f}

@@ -1,0 +1,28 @@
+.grain {
+  position: fixed;
+  inset: -12%;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0.18;
+  background: url("/assets/grain-light.png") repeat;
+  background-size: 768px 768px;
+  animation: grain-shift 0.83s steps(1, end) infinite;
+}
+
+@keyframes grain-shift {
+  0%  { transform: translate(0, 0); }
+  12% { transform: translate(-2%, 3%); }
+  25% { transform: translate(4%, -1%); }
+  37% { transform: translate(-3%, -4%); }
+  50% { transform: translate(2%, 4%); }
+  62% { transform: translate(-4%, 1%); }
+  75% { transform: translate(3%, -3%); }
+  87% { transform: translate(-1%, 2%); }
+}
+
+/* One pointer-transparent layer covers startup, every app, and the taskbar. */
+#desktop.grain-off ~ .grain { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+}
